@@ -242,7 +242,7 @@ class ConvertIndexToRemoteActionTests : OpenSearchTestCase() {
     fun `test backward compatibility - old version without renamePattern`() {
         val baos = ByteArrayOutputStream()
         val osso = OutputStreamStreamOutput(baos)
-        osso.version = Version.V_3_4_0
+        osso.version = Version.V_3_3_2
 
         osso.writeString("convert_index_to_remote")
         osso.writeOptionalWriteable(null) // configTimeout
@@ -253,7 +253,7 @@ class ConvertIndexToRemoteActionTests : OpenSearchTestCase() {
         osso.writeInt(0)
 
         val input = InputStreamStreamInput(ByteArrayInputStream(baos.toByteArray()))
-        input.version = Version.V_3_4_0
+        input.version = Version.V_3_3_2
         val deserializedAction = ISMActionsParser.instance.fromStreamInput(input) as ConvertIndexToRemoteAction
 
         assertEquals("repository should be preserved", "my-repo", deserializedAction.repository)
@@ -271,11 +271,11 @@ class ConvertIndexToRemoteActionTests : OpenSearchTestCase() {
 
         val baos = ByteArrayOutputStream()
         val osso = OutputStreamStreamOutput(baos)
-        osso.version = Version.V_3_5_0
+        osso.version = Version.V_3_4_0
         originalAction.writeTo(osso)
 
         val input = InputStreamStreamInput(ByteArrayInputStream(baos.toByteArray()))
-        input.version = Version.V_3_5_0
+        input.version = Version.V_3_4_0
         val deserializedAction = ISMActionsParser.instance.fromStreamInput(input) as ConvertIndexToRemoteAction
 
         assertEquals("repository should be preserved", originalAction.repository, deserializedAction.repository)
@@ -293,7 +293,7 @@ class ConvertIndexToRemoteActionTests : OpenSearchTestCase() {
 
         val baos = ByteArrayOutputStream()
         val osso = OutputStreamStreamOutput(baos)
-        osso.version = Version.V_3_4_0
+        osso.version = Version.V_3_3_2
 
         osso.writeString("convert_index_to_remote")
         osso.writeOptionalWriteable(action.configTimeout)
@@ -301,7 +301,7 @@ class ConvertIndexToRemoteActionTests : OpenSearchTestCase() {
         action.populateAction(osso)
 
         val input = InputStreamStreamInput(ByteArrayInputStream(baos.toByteArray()))
-        input.version = Version.V_3_4_0
+        input.version = Version.V_3_3_2
 
         input.readString() // action type
         input.readOptionalWriteable(::ActionTimeout)

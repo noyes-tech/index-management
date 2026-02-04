@@ -27,6 +27,9 @@ class ConvertIndexToRemoteAction(
         const val SNAPSHOT_FIELD = "snapshot"
         const val RENAME_PATTERN_FIELD = "rename_pattern"
         const val DEFAULT_RENAME_PATTERN = "\$1_remote"
+
+        // `rename_pattern` is supported for OpenSearch 3.4.0+
+        private val RENAME_PATTERN_STREAM_VERSION = Version.V_3_4_0
     }
 
     private val attemptRestoreStep = AttemptRestoreStep(this)
@@ -50,7 +53,7 @@ class ConvertIndexToRemoteAction(
     override fun populateAction(out: StreamOutput) {
         out.writeString(repository)
         out.writeString(snapshot)
-        if (out.version.onOrAfter(Version.V_3_5_0)) {
+        if (out.version.onOrAfter(RENAME_PATTERN_STREAM_VERSION)) {
             out.writeString(renamePattern)
         }
         out.writeInt(actionIndex)

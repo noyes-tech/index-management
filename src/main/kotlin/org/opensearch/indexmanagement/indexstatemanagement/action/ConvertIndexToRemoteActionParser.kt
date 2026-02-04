@@ -18,10 +18,15 @@ import org.opensearch.indexmanagement.spi.indexstatemanagement.Action
 import org.opensearch.indexmanagement.spi.indexstatemanagement.ActionParser
 
 class ConvertIndexToRemoteActionParser : ActionParser() {
+    private companion object {
+        // `rename_pattern` is supported for OpenSearch 3.4.0+
+        val RENAME_PATTERN_STREAM_VERSION = Version.V_3_4_0
+    }
+
     override fun fromStreamInput(sin: StreamInput): Action {
         val repository = sin.readString()
         val snapshot = sin.readString()
-        val renamePattern = if (sin.version.onOrAfter(Version.V_3_5_0)) {
+        val renamePattern = if (sin.version.onOrAfter(RENAME_PATTERN_STREAM_VERSION)) {
             sin.readString()
         } else {
             DEFAULT_RENAME_PATTERN
